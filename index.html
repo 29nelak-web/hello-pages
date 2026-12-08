@@ -4,50 +4,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>応用情報処理VI ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
+  /* 色・文字・角丸の値はデジタル庁デザインシステム（DADS）のデザイントークンから */
+  :root {
+    --key: #0017c1;        /* blue-900 */
+    --key-dark: #00118f;   /* blue-1000 */
+    --visited: #8b008b;    /* magenta-900 */
+    --text: #1a1a1a;       /* solid-gray-900 */
+    --text-sub: #4d4d4d;   /* solid-gray-700 */
+    --border: #949494;     /* solid-gray-420 */
+    --bg-sub: #f2f2f2;     /* solid-gray-50 */
+    --focus: #ffd43d;      /* yellow-300 */
+  }
+  * { box-sizing: border-box; }
   body {
-    max-width: 680px;
-    margin: 40px auto;
-    padding: 0 20px;
-    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
-    font-size: 16px;
-    line-height: 1.9;
-    color: #222;
-    background: #fdfcf8;
+    margin: 0;
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    background: #fff;
   }
-  h1 { font-size: 26px; margin-bottom: 4px; }
-  .sub { color: #777; font-size: 14px; margin-top: 0; }
-  h2 {
-    font-size: 19px;
-    margin-top: 48px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid #ccc;
-  }
-  h2 small { font-weight: normal; color: #888; font-size: 14px; margin-left: 8px; }
-  ul { padding-left: 1.3em; }
-  li { margin: 2px 0; }
-  a { color: #1a4f8b; }
-  .memo { color: #555; font-size: 15px; }
-  hr { border: 0; border-top: 1px solid #ddd; margin: 48px 0 16px; }
-  footer { color: #888; font-size: 13px; }
+  .header { border-bottom: 1px solid var(--border); }
+  .header p { max-width: 720px; margin: 0 auto; padding: 16px 24px; font-weight: 700; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 2rem; line-height: 1.5; margin: 0 0 8px; }
+  .lead { color: var(--text-sub); margin: 0 0 32px; }
+  h2 { font-size: 1.5rem; line-height: 1.5; margin: 56px 0 16px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .label { display: block; font-size: 0.875rem; font-weight: 400; color: var(--text-sub); }
+  ul { padding-left: 1.5em; }
+  li { margin: 4px 0; }
+  a { color: var(--key); text-underline-offset: 3px; }
+  a:hover { color: var(--key-dark); text-decoration-thickness: 3px; }
+  a:visited { color: var(--visited); }
+  a:focus-visible { outline: 4px solid var(--text); outline-offset: 2px; background: var(--focus); border-radius: 4px; }
+  .toc { background: var(--bg-sub); border-radius: 8px; padding: 16px 24px; }
+  .toc p { margin: 0 0 4px; font-weight: 700; }
+  .toc ul { margin: 0; }
+  .memo { color: var(--text-sub); }
+  footer { border-top: 1px solid var(--border); }
+  footer p { max-width: 720px; margin: 0 auto; padding: 24px; font-size: 0.875rem; color: var(--text-sub); }
 </style>
 </head>
 <body>
 
+<div class="header"><p>2026年度 秋学期 授業ノート</p></div>
+
+<main>
 <h1>応用情報処理VI ノート</h1>
-<p class="sub">2026年度 秋学期 / 授業で出てきたことを自分用にまとめたもの</p>
+<p class="lead">インターネットの仕組みとウェブのサービスについての授業。任意の回の印象に残った点を書いている。</p>
 
-<p>インターネットの仕組みとウェブのサービスについての授業。テストはなく、最後に発表がある。発表のテーマはまだ決めていないけど、情報デザインのシステムみたいな話ができたらいいなと思っている。</p>
+<nav class="toc" aria-label="目次">
+  <p>目次</p>
+  <ul>
+    <li><a href="#tcpip">TCP/IP</a></li>
+    <li><a href="#dns">DNS</a></li>
+    <li><a href="#http">URLとHTTP</a></li>
+    <li><a href="#service">サービス紹介</a></li>
+    <li><a href="#oss">OSSとApache</a></li>
+    <li><a href="#web">ページを作って公開する</a></li>
+  </ul>
+</nav>
 
-<p>目次：
-<a href="#tcpip">TCP/IP</a> ・
-<a href="#dns">DNS</a> ・
-<a href="#http">URLとHTTP</a> ・
-<a href="#service">サービス紹介</a> ・
-<a href="#oss">OSSとApache</a> ・
-<a href="#web">ページを作って公開する</a></p>
-
-<h2 id="tcpip">TCP/IP <small>第2回</small></h2>
+<h2 id="tcpip"><span class="label">第2回</span>TCP/IP</h2>
 <ul>
   <li>IPv4のアドレスが足りなくなってきたことから、グローバルIPとプライベートIPを使い分けるようになった</li>
   <li><a href="https://ja.wikipedia.org/wiki/コンテンツデリバリネットワーク">CDN</a>（Content Delivery Network）…コンテンツを配るためのネットワーク。キャッシュを使って大量のデータを配信するので、インターネット全体の負荷も下がる</li>
@@ -55,7 +78,7 @@
 </ul>
 <p class="memo">CDNの例でMLBのサイト（www.mlb.com）が出てきた。</p>
 
-<h2 id="dns">DNS <small>第4回</small></h2>
+<h2 id="dns"><span class="label">第4回</span>DNS</h2>
 <ul>
   <li><a href="https://ja.wikipedia.org/wiki/Domain_Name_System">DNS</a>はドメイン名とIPアドレスを相互に変換する（名前解決）</li>
   <li>正引き：ドメイン名 → IPアドレス</li>
@@ -63,7 +86,7 @@
   <li>例：www.asia-u.ac.jp ⇔ 1.33.188.111</li>
 </ul>
 
-<h2 id="http">URLとHTTP <small>第5回</small></h2>
+<h2 id="http"><span class="label">第5回</span>URLとHTTP</h2>
 <ul>
   <li>URLはウェブ上の住所。スキーム、ホスト、パスなどでできている</li>
   <li>URIはURL（場所）とURN（名前。urn:isbn:… など）をふくむ、もっと広い言い方</li>
@@ -73,7 +96,7 @@
   <li>HTTPSはHTTPをSSL/TLSで暗号化したもの。ポートは80ではなく443。守られるのは通信の経路だけ</li>
 </ul>
 
-<h2 id="service">サービス紹介 <small>第6回・第8回</small></h2>
+<h2 id="service"><span class="label">第6回・第8回</span>サービス紹介</h2>
 <p>いろいろなウェブサービスを見る回。第6回ではMetaのサービスやTTS（音声読み上げ）の話があった。第8回で出てきたもの：</p>
 <ul>
   <li>Quizlet（単語カードの学習サービス）</li>
@@ -82,7 +105,7 @@
   <li>Where is my train</li>
 </ul>
 
-<h2 id="oss">OSSとApache <small>第7回</small></h2>
+<h2 id="oss"><span class="label">第7回</span>OSSとApache</h2>
 <ul>
   <li>URL・HTTPS・HTMLのおさらい</li>
   <li>OSS（オープンソースソフトウェア）は、たくさんの人が共同で開発している</li>
@@ -100,8 +123,9 @@
   <li>あとは直すたびにcommitしてpushすると反映される</li>
 </ul>
 
-<hr>
-<footer>最終更新 2026年12月8日 ・ GitHub Pagesで公開</footer>
+</main>
+
+<footer><p>最終更新 2026年12月8日 ・ GitHub Pagesで公開 ・ デザインは<a href="https://www.digital.go.jp/policies/servicedesign/designsystem">デジタル庁デザインシステム</a>を参考にした</p></footer>
 
 </body>
 </html>
