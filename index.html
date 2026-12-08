@@ -1,166 +1,107 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>応用情報処理Ⅵ 2026 まとめノート</title>
-  <meta name="description" content="応用情報処理Ⅵ（2026年度）で学んだことのまとめページ">
-  <meta property="og:title" content="応用情報処理Ⅵ 2026 まとめノート">
-  <meta property="og:image" content="https://29nelak-web.github.io/hello-pages/images/hero.png">
-  <style>
-    :root {
-      --bg: #f6f8f6; --surface: #fff; --text: #1d2a24; --muted: #5d6f66;
-      --accent: #1e6b52; --accent-soft: #e3f3ec; --line: #dbe5df;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #0f1714; --surface: #17221d; --text: #e6efe9; --muted: #9db3a8; --accent: #6fd3a8; --accent-soft: #1d3329; --line: #2a3a33; }
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; line-height: 1.8; color: var(--text); background: var(--bg); }
-    a { color: var(--accent); }
-    code { font-family: Menlo, Consolas, monospace; font-size: .9em; background: var(--accent-soft); padding: .1em .4em; border-radius: 4px; }
-
-    header.site { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-    header.site .inner { max-width: 960px; margin: 0 auto; padding: .7rem 1.25rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    header.site strong { font-size: 1rem; }
-    nav a { margin-left: 1rem; text-decoration: none; color: var(--muted); font-size: .9rem; }
-    nav a:hover { color: var(--accent); }
-
-    .hero { max-width: 960px; margin: 2rem auto 0; padding: 0 1.25rem; }
-    .hero img { width: 100%; height: auto; border-radius: 16px; display: block; }
-    .hero p { color: var(--muted); margin: 1rem 0 0; }
-
-    main { max-width: 960px; margin: 0 auto; padding: 0 1.25rem 4rem; }
-    section { margin-top: 3.5rem; }
-    h2 { font-size: 1.5rem; margin: 0 0 1rem; padding-left: .75rem; border-left: 5px solid var(--accent); }
-    h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
-
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.4rem; }
-    .card .tag { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .1rem .7rem; margin-bottom: .5rem; }
-    .card ul { padding-left: 1.2rem; margin: .5rem 0 0; }
-
-    .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
-    .steps li { counter-increment: step; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.25rem 1rem 3.75rem; position: relative; }
-    .steps li::before { content: counter(step); position: absolute; left: 1.1rem; top: 1rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
-
-    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
-    th, td { text-align: left; padding: .65rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { background: var(--accent-soft); font-size: .85rem; }
-    tr:last-child td { border-bottom: 0; }
-    .table-wrap { overflow-x: auto; }
-
-    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
-    .links a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; text-decoration: none; }
-    .links a span { display: block; color: var(--muted); font-size: .8rem; }
-    .links a:hover { border-color: var(--accent); }
-
-    footer { border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem 1rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>応用情報処理VI ノート</title>
+<style>
+  body {
+    max-width: 680px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #222;
+    background: #fdfcf8;
+  }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  .sub { color: #777; font-size: 14px; margin-top: 0; }
+  h2 {
+    font-size: 19px;
+    margin-top: 48px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #ccc;
+  }
+  h2 small { font-weight: normal; color: #888; font-size: 14px; margin-left: 8px; }
+  ul { padding-left: 1.3em; }
+  li { margin: 2px 0; }
+  a { color: #1a4f8b; }
+  .memo { color: #555; font-size: 15px; }
+  hr { border: 0; border-top: 1px solid #ddd; margin: 48px 0 16px; }
+  footer { color: #888; font-size: 13px; }
+</style>
 </head>
 <body>
-  <header class="site">
-    <div class="inner">
-      <strong>応用情報処理Ⅵ 2026</strong>
-      <nav aria-label="ページ内リンク">
-        <a href="#topics">学んだこと</a>
-        <a href="#git">Gitの流れ</a>
-        <a href="#commands">コマンド表</a>
-        <a href="#links">リンク</a>
-      </nav>
-    </div>
-  </header>
 
-  <div class="hero">
-    <img src="images/hero.png" width="1200" height="630" alt="応用情報処理Ⅵ 2026 — commit, push, publish の流れを表したコミットグラフのイラスト">
-    <p>授業「応用情報処理Ⅵ」（2026年度）でこれまでに学んだことを、自分用にまとめたノートです。このページ自体も、授業で学んだ Git と GitHub Pages を使って公開しています。</p>
-  </div>
+<h1>応用情報処理VI ノート</h1>
+<p class="sub">2026年度 秋学期 / 授業で出てきたことを自分用にまとめたもの</p>
 
-  <main>
-    <section id="topics">
-      <h2>これまでに学んだこと</h2>
-      <div class="cards">
-        <article class="card">
-          <span class="tag">Topic 1</span>
-          <h3>Telegra.ph でページを作る</h3>
-          <p>アカウント登録なしで、すぐ記事を公開できるサービス。</p>
-          <ul>
-            <li>外部リンク・画像・Tweet・YouTube を埋め込める</li>
-            <li>URL を1行だけ貼って Enter を押すと自動で埋め込みになる</li>
-            <li>Tweet は <code>x.com</code> ではなく <code>twitter.com</code> の URL を使う</li>
-          </ul>
-        </article>
-        <article class="card">
-          <span class="tag">Topic 2</span>
-          <h3>GitHub アカウントとリポジトリ</h3>
-          <p>コードやファイルを保存・共有する場所。他の授業でも使えるので、メインのアカウントを作っておく。</p>
-          <ul>
-            <li>リポジトリ ＝ プロジェクトごとの保管庫</li>
-            <li>Public にすると誰でも見られる</li>
-          </ul>
-        </article>
-        <article class="card">
-          <span class="tag">Topic 3</span>
-          <h3>Git でバージョン管理</h3>
-          <p>ファイルの変更履歴を「コミット」として記録していく仕組み。</p>
-          <ul>
-            <li>いつ・何を変えたかを後から追える</li>
-            <li>手元（ローカル）と GitHub（リモート）を <code>push</code> で同期</li>
-          </ul>
-        </article>
-        <article class="card">
-          <span class="tag">Topic 4</span>
-          <h3>GitHub Pages で公開</h3>
-          <p>リポジトリの HTML をそのまま無料でウェブサイトとして公開できる。</p>
-          <ul>
-            <li>URL は <code>ユーザー名.github.io/リポジトリ名/</code></li>
-            <li>push すると数十秒〜数分で反映</li>
-          </ul>
-        </article>
-      </div>
-    </section>
+<p>インターネットの仕組みとウェブのサービスについての授業。テストはなく、最後に発表がある。発表のテーマはまだ決めていないけど、情報デザインのシステムみたいな話ができたらいいなと思っている。</p>
 
-    <section id="git">
-      <h2>ページ公開までの流れ</h2>
-      <ol class="steps">
-        <li><strong>HTML を書く</strong><br><code>index.html</code> を作る。トップページになるファイル名。</li>
-        <li><strong>Git で記録する</strong><br><code>git init</code> → <code>git add</code> → <code>git commit</code> で変更を履歴に残す。</li>
-        <li><strong>GitHub へ送る</strong><br>リポジトリを作って <code>git push</code>。</li>
-        <li><strong>Pages を有効にする</strong><br>リポジトリの Settings → Pages で公開するブランチ（<code>main</code>）を選ぶ。</li>
-        <li><strong>更新する</strong><br>編集 → <code>git commit</code> → <code>git push</code> を繰り返すだけ。</li>
-      </ol>
-    </section>
+<p>目次：
+<a href="#tcpip">TCP/IP</a> ・
+<a href="#dns">DNS</a> ・
+<a href="#http">URLとHTTP</a> ・
+<a href="#service">サービス紹介</a> ・
+<a href="#oss">OSSとApache</a> ・
+<a href="#web">ページを作って公開する</a></p>
 
-    <section id="commands">
-      <h2>よく使う Git コマンド</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>コマンド</th><th>意味</th></tr></thead>
-          <tbody>
-            <tr><td><code>git init</code></td><td>今いるフォルダを Git で管理し始める</td></tr>
-            <tr><td><code>git status</code></td><td>変更されたファイルを確認する</td></tr>
-            <tr><td><code>git add ファイル名</code></td><td>次のコミットに含めるファイルを選ぶ</td></tr>
-            <tr><td><code>git commit -m "メッセージ"</code></td><td>変更を履歴として記録する</td></tr>
-            <tr><td><code>git push</code></td><td>記録した変更を GitHub に送る</td></tr>
-            <tr><td><code>git pull</code></td><td>GitHub 側の変更を手元に取り込む</td></tr>
-            <tr><td><code>git log --oneline</code></td><td>これまでのコミット履歴を一覧で見る</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+<h2 id="tcpip">TCP/IP <small>第2回</small></h2>
+<ul>
+  <li>IPv4のアドレスが足りなくなってきたことから、グローバルIPとプライベートIPを使い分けるようになった</li>
+  <li><a href="https://ja.wikipedia.org/wiki/コンテンツデリバリネットワーク">CDN</a>（Content Delivery Network）…コンテンツを配るためのネットワーク。キャッシュを使って大量のデータを配信するので、インターネット全体の負荷も下がる</li>
+  <li><a href="https://ja.wikipedia.org/wiki/Transmission_Control_Protocol">TCP</a> …パケットを確実に届けるためのプロトコル</li>
+</ul>
+<p class="memo">CDNの例でMLBのサイト（www.mlb.com）が出てきた。</p>
 
-    <section id="links">
-      <h2>参考リンク</h2>
-      <div class="links">
-        <a href="https://docs.github.com/ja/pages" target="_blank" rel="noopener">GitHub Pages ドキュメント<span>docs.github.com</span></a>
-        <a href="https://git-scm.com/book/ja/v2" target="_blank" rel="noopener">Pro Git（日本語版）<span>git-scm.com</span></a>
-        <a href="https://telegra.ph/" target="_blank" rel="noopener">Telegraph<span>telegra.ph</span></a>
-        <a href="https://gigazine.net/news/20161125-telegraph/" target="_blank" rel="noopener">Telegraph 紹介記事<span>gigazine.net</span></a>
-      </div>
-    </section>
-  </main>
+<h2 id="dns">DNS <small>第4回</small></h2>
+<ul>
+  <li><a href="https://ja.wikipedia.org/wiki/Domain_Name_System">DNS</a>はドメイン名とIPアドレスを相互に変換する（名前解決）</li>
+  <li>正引き：ドメイン名 → IPアドレス</li>
+  <li>逆引き：IPアドレス → ドメイン名</li>
+  <li>例：www.asia-u.ac.jp ⇔ 1.33.188.111</li>
+</ul>
 
-  <footer>応用情報処理Ⅵ 2026 まとめノート · 最終更新 2026-12-08 · GitHub Pages で公開</footer>
+<h2 id="http">URLとHTTP <small>第5回</small></h2>
+<ul>
+  <li>URLはウェブ上の住所。スキーム、ホスト、パスなどでできている</li>
+  <li>URIはURL（場所）とURN（名前。urn:isbn:… など）をふくむ、もっと広い言い方</li>
+  <li>URLのホストの部分はDNSで名前解決される（第4回の話）</li>
+  <li>HTTPはブラウザがリクエストを送って、サーバがステータスコード付きでレスポンスを返す（200 OK、404 Not Found など）</li>
+  <li>HTTPは状態を持たない（ステートレス）ので、ログインなどはcookieで覚えておく</li>
+  <li>HTTPSはHTTPをSSL/TLSで暗号化したもの。ポートは80ではなく443。守られるのは通信の経路だけ</li>
+</ul>
+
+<h2 id="service">サービス紹介 <small>第6回・第8回</small></h2>
+<p>いろいろなウェブサービスを見る回。第6回ではMetaのサービスやTTS（音声読み上げ）の話があった。第8回で出てきたもの：</p>
+<ul>
+  <li>Quizlet（単語カードの学習サービス）</li>
+  <li>国文学論文のデータベース</li>
+  <li>チューリングテストを体験できるもの</li>
+  <li>Where is my train</li>
+</ul>
+
+<h2 id="oss">OSSとApache <small>第7回</small></h2>
+<ul>
+  <li>URL・HTTPS・HTMLのおさらい</li>
+  <li>OSS（オープンソースソフトウェア）は、たくさんの人が共同で開発している</li>
+  <li>ソフトを改良するための小さなプログラムを「パッチ（patch）」という。<a href="https://httpd.apache.org/">Apache</a>の名前は “a patchy server” から来ているという話</li>
+  <li>Apacheは2.4系が安定版（2.4.71）、2.5系が開発版で、ブランチが分かれている</li>
+</ul>
+
+<h2 id="web">ページを作って公開する</h2>
+<p>最近の課題。<a href="https://telegra.ph/">Telegraph</a>でページを作って、リンク・画像・ツイート・YouTubeを入れた。ツイートはx.comではなくtwitter.comのURLにしないと埋め込まれない。画像はURLを貼るだけだとリンクになってしまったので、画像のあるページからコピーして貼った。</p>
+<p>このページはGitHub Pagesで公開している。流れはだいたいこんな感じ：</p>
+<ul>
+  <li>index.htmlを書く</li>
+  <li>git add → git commit で記録して、git pushでGitHubに送る</li>
+  <li>リポジトリの設定でPagesをオンにする</li>
+  <li>あとは直すたびにcommitしてpushすると反映される</li>
+</ul>
+
+<hr>
+<footer>最終更新 2026年12月8日 ・ GitHub Pagesで公開</footer>
+
 </body>
 </html>
