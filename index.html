@@ -16,7 +16,8 @@
     --text: #333333;       /* yoma.inc を参考 */
     --text-sub: #4d4d4d;   /* solid-gray-700 */
     --border: #949494;     /* solid-gray-420 */
-    --bg-sub: #f2f2f2;     /* solid-gray-50 */
+    --bg-sub: #374826;     /* 目次の背景：yoma.inc の深緑 */
+    --heading: #2f4189;    /* 見出し：yoma.inc の紺 */
     --focus: #ffd43d;      /* yellow-300 */
   }
   * { box-sizing: border-box; }
@@ -32,6 +33,7 @@
   .header { border-bottom: 1px solid var(--border); }
   .header p { max-width: 720px; margin: 0 auto; padding: 16px 24px; font-weight: 700; }
   main { max-width: 720px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1, h2 { color: var(--heading); }
   h1 { font-size: 2rem; line-height: 1.5; margin: 0 0 8px; }
   .lead { color: var(--text-sub); margin: 0 0 32px; }
   h2 { font-size: 1.5rem; line-height: 1.5; margin: 56px 0 16px; padding-top: 24px; border-top: 1px solid var(--border); }
@@ -46,6 +48,8 @@
   .toc { background: var(--bg-sub); border-radius: 8px; padding: 16px 24px; }
   .toc p { margin: 0 0 4px; font-weight: 700; }
   .toc ul { margin: 0; }
+  .toc, .toc a, .toc a:visited { color: #e9eeee; }
+  .toc a:focus-visible { color: #1a1a1a; }
   .memo { color: var(--text-sub); }
   footer { border-top: 1px solid var(--border); }
   footer p { max-width: 720px; margin: 0 auto; padding: 24px; font-size: 0.875rem; color: var(--text-sub); }
