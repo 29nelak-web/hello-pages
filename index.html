@@ -3,26 +3,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>はじめてのウェブページ</title>
+  <title>応用情報処理Ⅵ 2026 まとめノート</title>
+  <meta name="description" content="応用情報処理Ⅵ（2026年度）で学んだことのまとめページ">
+  <meta property="og:title" content="応用情報処理Ⅵ 2026 まとめノート">
+  <meta property="og:image" content="https://29nelak-web.github.io/hello-pages/images/hero.png">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.8; color: #222; background: #fafaf7; }
-    h1 { font-size: 2rem; border-bottom: 3px solid #2f6f4f; padding-bottom: .3rem; }
-    code { background: #eee; padding: .1rem .35rem; border-radius: 4px; }
-    footer { margin-top: 3rem; font-size: .85rem; color: #777; }
+    :root {
+      --bg: #f6f8f6; --surface: #fff; --text: #1d2a24; --muted: #5d6f66;
+      --accent: #1e6b52; --accent-soft: #e3f3ec; --line: #dbe5df;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0f1714; --surface: #17221d; --text: #e6efe9; --muted: #9db3a8; --accent: #6fd3a8; --accent-soft: #1d3329; --line: #2a3a33; }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; line-height: 1.8; color: var(--text); background: var(--bg); }
+    a { color: var(--accent); }
+    code { font-family: Menlo, Consolas, monospace; font-size: .9em; background: var(--accent-soft); padding: .1em .4em; border-radius: 4px; }
+
+    header.site { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    header.site .inner { max-width: 960px; margin: 0 auto; padding: .7rem 1.25rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    header.site strong { font-size: 1rem; }
+    nav a { margin-left: 1rem; text-decoration: none; color: var(--muted); font-size: .9rem; }
+    nav a:hover { color: var(--accent); }
+
+    .hero { max-width: 960px; margin: 2rem auto 0; padding: 0 1.25rem; }
+    .hero img { width: 100%; height: auto; border-radius: 16px; display: block; }
+    .hero p { color: var(--muted); margin: 1rem 0 0; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+    section { margin-top: 3.5rem; }
+    h2 { font-size: 1.5rem; margin: 0 0 1rem; padding-left: .75rem; border-left: 5px solid var(--accent); }
+    h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.4rem; }
+    .card .tag { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .1rem .7rem; margin-bottom: .5rem; }
+    .card ul { padding-left: 1.2rem; margin: .5rem 0 0; }
+
+    .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+    .steps li { counter-increment: step; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.25rem 1rem 3.75rem; position: relative; }
+    .steps li::before { content: counter(step); position: absolute; left: 1.1rem; top: 1rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: .65rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--accent-soft); font-size: .85rem; }
+    tr:last-child td { border-bottom: 0; }
+    .table-wrap { overflow-x: auto; }
+
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
+    .links a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1.1rem; text-decoration: none; }
+    .links a span { display: block; color: var(--muted); font-size: .8rem; }
+    .links a:hover { border-color: var(--accent); }
+
+    footer { border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem 1rem; }
   </style>
 </head>
 <body>
-  <h1>はじめてのウェブページ</h1>
-  <p>このページは GitHub Pages で公開しています。</p>
-  <h2>公開までの流れ</h2>
-  <ol>
-    <li>HTML ファイル（<code>index.html</code>）を作成</li>
-    <li><code>git init</code> → <code>git add</code> → <code>git commit</code></li>
-    <li>GitHub にリポジトリを作り <code>git push</code></li>
-    <li>リポジトリの設定で GitHub Pages を有効化</li>
-  </ol>
-  <h2>更新のしかた</h2>
-  <p>ファイルを編集して <code>git commit</code> と <code>git push</code> をすれば、数十秒〜数分でこのページに反映されます。</p>
-  <footer>最終更新: 2026-12-08</footer>
+  <header class="site">
+    <div class="inner">
+      <strong>応用情報処理Ⅵ 2026</strong>
+      <nav aria-label="ページ内リンク">
+        <a href="#topics">学んだこと</a>
+        <a href="#git">Gitの流れ</a>
+        <a href="#commands">コマンド表</a>
+        <a href="#links">リンク</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <img src="images/hero.png" width="1200" height="630" alt="応用情報処理Ⅵ 2026 — commit, push, publish の流れを表したコミットグラフのイラスト">
+    <p>授業「応用情報処理Ⅵ」（2026年度）でこれまでに学んだことを、自分用にまとめたノートです。このページ自体も、授業で学んだ Git と GitHub Pages を使って公開しています。</p>
+  </div>
+
+  <main>
+    <section id="topics">
+      <h2>これまでに学んだこと</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Topic 1</span>
+          <h3>Telegra.ph でページを作る</h3>
+          <p>アカウント登録なしで、すぐ記事を公開できるサービス。</p>
+          <ul>
+            <li>外部リンク・画像・Tweet・YouTube を埋め込める</li>
+            <li>URL を1行だけ貼って Enter を押すと自動で埋め込みになる</li>
+            <li>Tweet は <code>x.com</code> ではなく <code>twitter.com</code> の URL を使う</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Topic 2</span>
+          <h3>GitHub アカウントとリポジトリ</h3>
+          <p>コードやファイルを保存・共有する場所。他の授業でも使えるので、メインのアカウントを作っておく。</p>
+          <ul>
+            <li>リポジトリ ＝ プロジェクトごとの保管庫</li>
+            <li>Public にすると誰でも見られる</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Topic 3</span>
+          <h3>Git でバージョン管理</h3>
+          <p>ファイルの変更履歴を「コミット」として記録していく仕組み。</p>
+          <ul>
+            <li>いつ・何を変えたかを後から追える</li>
+            <li>手元（ローカル）と GitHub（リモート）を <code>push</code> で同期</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Topic 4</span>
+          <h3>GitHub Pages で公開</h3>
+          <p>リポジトリの HTML をそのまま無料でウェブサイトとして公開できる。</p>
+          <ul>
+            <li>URL は <code>ユーザー名.github.io/リポジトリ名/</code></li>
+            <li>push すると数十秒〜数分で反映</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="git">
+      <h2>ページ公開までの流れ</h2>
+      <ol class="steps">
+        <li><strong>HTML を書く</strong><br><code>index.html</code> を作る。トップページになるファイル名。</li>
+        <li><strong>Git で記録する</strong><br><code>git init</code> → <code>git add</code> → <code>git commit</code> で変更を履歴に残す。</li>
+        <li><strong>GitHub へ送る</strong><br>リポジトリを作って <code>git push</code>。</li>
+        <li><strong>Pages を有効にする</strong><br>リポジトリの Settings → Pages で公開するブランチ（<code>main</code>）を選ぶ。</li>
+        <li><strong>更新する</strong><br>編集 → <code>git commit</code> → <code>git push</code> を繰り返すだけ。</li>
+      </ol>
+    </section>
+
+    <section id="commands">
+      <h2>よく使う Git コマンド</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>コマンド</th><th>意味</th></tr></thead>
+          <tbody>
+            <tr><td><code>git init</code></td><td>今いるフォルダを Git で管理し始める</td></tr>
+            <tr><td><code>git status</code></td><td>変更されたファイルを確認する</td></tr>
+            <tr><td><code>git add ファイル名</code></td><td>次のコミットに含めるファイルを選ぶ</td></tr>
+            <tr><td><code>git commit -m "メッセージ"</code></td><td>変更を履歴として記録する</td></tr>
+            <tr><td><code>git push</code></td><td>記録した変更を GitHub に送る</td></tr>
+            <tr><td><code>git pull</code></td><td>GitHub 側の変更を手元に取り込む</td></tr>
+            <tr><td><code>git log --oneline</code></td><td>これまでのコミット履歴を一覧で見る</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="links">
+      <h2>参考リンク</h2>
+      <div class="links">
+        <a href="https://docs.github.com/ja/pages" target="_blank" rel="noopener">GitHub Pages ドキュメント<span>docs.github.com</span></a>
+        <a href="https://git-scm.com/book/ja/v2" target="_blank" rel="noopener">Pro Git（日本語版）<span>git-scm.com</span></a>
+        <a href="https://telegra.ph/" target="_blank" rel="noopener">Telegraph<span>telegra.ph</span></a>
+        <a href="https://gigazine.net/news/20161125-telegraph/" target="_blank" rel="noopener">Telegraph 紹介記事<span>gigazine.net</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>応用情報処理Ⅵ 2026 まとめノート · 最終更新 2026-12-08 · GitHub Pages で公開</footer>
 </body>
 </html>
