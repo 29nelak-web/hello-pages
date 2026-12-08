@@ -10,9 +10,9 @@
 <style>
   /* 色・文字・角丸の値はデジタル庁デザインシステム（DADS）のデザイントークンから */
   :root {
-    --key: #0017c1;        /* blue-900 */
-    --key-dark: #00118f;   /* blue-1000 */
-    --visited: #8b008b;    /* magenta-900 */
+    --key: #374826;        /* yoma.inc の深緑 */
+    --key-dark: #26331a;
+    --visited: #5a6b47;    /* 訪問済みは少し明るい緑 */
     --text: #333333;       /* yoma.inc を参考 */
     --text-sub: #4d4d4d;   /* solid-gray-700 */
     --border: #949494;     /* solid-gray-420 */
@@ -41,6 +41,7 @@
   a { color: var(--key); text-underline-offset: 3px; }
   a:hover { color: var(--key-dark); text-decoration-thickness: 3px; }
   a:visited { color: var(--visited); }
+  ::selection { background: var(--text); color: #e3e3e3; }  /* 選択すると背景と文字が反転 */
   a:focus-visible { outline: 4px solid var(--text); outline-offset: 2px; background: var(--focus); border-radius: 4px; }
   .toc { background: var(--bg-sub); border-radius: 8px; padding: 16px 24px; }
   .toc p { margin: 0 0 4px; font-weight: 700; }
